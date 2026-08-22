@@ -25,7 +25,7 @@ public class StudentController {
     }
     @GetMapping("/get/{id}")
     public ResponseEntity<Student> getStudentById(@PathVariable long id){
-        Student studentDetails=studentService.getDetails(id);
+        Student studentDetails=studentService.getStudent(id);
         if(studentDetails==null){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }
@@ -38,5 +38,25 @@ public class StudentController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }
         return ResponseEntity.ok(studentList);
+    }
+    @PutMapping("/update/{id}")
+    public ResponseEntity<Student> updateStudent(
+            @PathVariable long id,
+            @RequestBody Student student) {
+
+        Student studentResponse = studentService.updateStudent(id, student);
+
+        if (studentResponse == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(studentResponse);
+    }
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<String> deleteStudent(@PathVariable long id){
+        Boolean isDeleted=studentService.deleteStudent(id);
+        if(!isDeleted){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok("Record Deleted");
     }
 }
