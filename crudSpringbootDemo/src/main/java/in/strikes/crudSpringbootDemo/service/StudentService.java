@@ -29,6 +29,7 @@ public class StudentService {
     }
     public Student updateStudent(long id,  Student studentReq){
         Optional<Student> res=studentRepository.findById(id);
+
         if(res.isEmpty()){
             return null;
         }
